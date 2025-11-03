@@ -1,0 +1,60 @@
+/* src/components/Preloader/Preloader.module.css */
+
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  color: #fff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.counterWrapper {
+  display: flex;
+  flex-direction: column; /* Coloca a linha abaixo do número */
+  justify-content: center;
+  align-items: center;
+}
+
+.count {
+  font-size: 3.5rem; /* Tamanho menor */
+  font-weight: 900; /* Fonte mais grossa */
+  text-align: center;
+}
+
+/* A "trilha" da linha de progresso */
+.lineWrapper {
+  width: 200px; /* Largura total da barra */
+  height: 1px;
+  margin-top: 1rem; /* Espaço entre o número e a linha */
+  overflow: hidden; /* Garante que nada vaze */
+}
+
+/* A linha de progresso branca que será animada */
+.lineProgress {
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+
+  /* Ponto crucial: a transformação (escala) começa no centro */
+  transform-origin: center;
+}
+
+/* --- Responsividade (Mobile-First) --- */
+@media (max-width: 767px) {
+  .count {
+    font-size: 3.5rem;
+  }
+
+  .lineWrapper {
+    width: 150px;
+    margin-top: 1rem;
+  }
+}

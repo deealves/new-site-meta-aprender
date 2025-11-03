@@ -1,0 +1,183 @@
+/* src/components/Header/Header.module.css */
+
+.header {
+  position: fixed; /* Flutua sobre todo o conteúdo */
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 1.5rem; /* Espaçamento interno */
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: transparent; /* Fundo transparente */
+  z-index: 1001; /* Garante que fique acima de tudo */
+  transition: background-color 0.3s ease;
+}
+
+/* Podemos adicionar isso no futuro, para o header ganhar um fundo ao rolar a página */
+/* .header.scrolled {
+  background-color: #111;
+} */
+
+.logo a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* --- Estilos Mobile (Padrão) --- */
+
+/* Esconde a navegação desktop por padrão */
+.navDesktop {
+  display: none;
+}
+
+/* Estilo do botão Hamburger */
+.hamburger {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  z-index: 1001; /* Acima do header, abaixo do menu mobile */
+}
+
+.hamburger .line {
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+/* Animação do Hamburger para "X" */
+.hamburger.isOpen .line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.isOpen .line:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.isOpen .line:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* O menu overlay que aparece em tela cheia */
+.navMobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0a0a0a; /* Fundo escuro levemente diferente */
+  z-index: 1000; /* Abaixo do botão "X", acima do header */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navMobile ul {
+  list-style: none;
+  text-align: center;
+}
+
+.navMobile ul li {
+  margin: 2rem 0;
+}
+
+.navMobile ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem; /* Links grandes e fáceis de tocar */
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.navMobile ul li a:hover {
+  opacity: 0.7;
+}
+
+/* --- Estilos Tablet & Desktop --- */
+@media (min-width: 768px) {
+  .header {
+    padding: 2rem 2.5rem; /* Mais espaçamento em telas maiores */
+  }
+
+  .navDesktop ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+    transition: opacity 0.3s ease; /* Adicione esta linha */
+  }
+
+  /* NOVO: Quando passar o mouse sobre a LISTA... */
+  .navDesktop ul:hover > li {
+    opacity: 0.2; /* ...todos os itens ficam com 50% de opacidade */
+  }
+
+  /* NOVO: ...exceto o item específico que está em hover */
+  .navDesktop ul:hover > li:hover {
+    opacity: 1; /* ...esse fica com 100% de opacidade */
+  }
+
+  /* Mostra a navegação desktop */
+  .navDesktop {
+    display: block;
+  }
+
+  .navDesktop ul {
+    display: flex;
+    list-style: none;
+  }
+
+  .navDesktop ul li {
+    margin-left: 2.5rem; /* Espaço entre os links */
+  }
+
+  .navDesktop ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative; /* Para o efeito hover */
+    padding-bottom: 4px;
+  }
+
+  /* Efeito de sublinhado no hover */
+  .navDesktop ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #fff;
+    transform: scaleX(0); /* Começa com largura 0 */
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .navDesktop ul li a:hover::after {
+    transform: scaleX(1); /* Expande para 100% */
+  }
+
+  /* Esconde o botão hamburger */
+  .hamburger {
+    display: none;
+  }
+
+  /* Esconde o menu mobile */
+  .navMobile {
+    display: none;
+  }
+}

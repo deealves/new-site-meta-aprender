@@ -1,0 +1,26 @@
+/* src/components/CustomCursor/CustomCursor.module.css */
+
+.cursor {
+  position: fixed;
+  /* Começa no top-left. O JS/Framer Motion vai mover */
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+
+  /* Centraliza o div no cursor, não o canto superior esquerdo */
+  transform: translate(-50%, -50%);
+
+  /* IMPORTANTE: Impede que o cursor bloqueie cliques nos elementos abaixo dele */
+  pointer-events: none;
+
+  z-index: 9999; /* Acima de tudo */
+
+  /* Esconde o cursor em telas de toque (celulares/tablets) */
+  /* Não queremos um círculo preso na tela após um toque */
+  @media (pointer: coarse) {
+    display: none;
+  }
+}
