@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "./Preloader.module.css";
 // eslint-disable-next-line
 import { motion } from "framer-motion";
+import { preloadImages } from '../../utils/imageLoader';
 
 // Animação de saída (fade-out da tela preta)
 const preloaderVariants = {
@@ -16,33 +17,47 @@ const preloaderVariants = {
   },
 };
 
-// Esta é a função que o App.jsx nos passou
-function Preloader({ onLoadingComplete }) {
+// 2. Aceite { slides, onLoadingComplete }
+function Preloader({ slides, onLoadingComplete }) {
   const [count, setCount] = useState(0);
+  // 3. Crie um estado para saber se as imagens carregaram
+  const [imagesLoaded, setImagesLoaded] = useState(false);
 
+  // Efeito 1: O contador
   useEffect(() => {
-    // Carregamento mais rápido (15ms * 100 = 1.5 segundos)
+    // 40ms * 100 = 4 segundos de animação
     const interval = setInterval(() => {
       setCount((prevCount) => {
         if (prevCount < 100) {
-          return prevCount + 1;
+          return prevCount + 4;
         } else {
-          clearInterval(interval); // Para o contador
-
-          // AQUI ESTÁ A CORREÇÃO:
-          // Espera um pouquinho (400ms) no 100
-          // e DEPOIS avisa ao App que terminamos.
-          setTimeout(() => {
-            onLoadingComplete();
-          }, 400);
-
+          clearInterval(interval);
           return 100;
         }
       });
-    }, 15); // Velocidade do contador (era 30)
+    }, 30); 
 
     return () => clearInterval(interval);
-  }, [onLoadingComplete]); // Adicionamos a prop às dependências do useEffect
+  }, []);
+
+  // Efeito 2: Carregar as imagens
+  useEffect(() => {
+    const imageUrls = slides.map(s => s.image);
+    preloadImages(imageUrls).then(() => {
+      setImagesLoaded(true);
+    });
+  }, [slides]); // Depende dos slides
+
+  // Efeito 3: Verificar se TUDO está pronto
+  useEffect(() => {
+    // 4. Só chame onLoadingComplete se AMBOS estiverem prontos
+    if (count === 100 && imagesLoaded) {
+      // Dê um pequeno respiro para o "100" ser visível
+      setTimeout(() => {
+        onLoadingComplete();
+      }, 500); // 500ms de espera
+    }
+  }, [count, imagesLoaded, onLoadingComplete]);
 
   return (
     <motion.div

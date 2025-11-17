@@ -1,51 +1,65 @@
 // src/App.jsx
-import { useState } from "react";
-import "./index.css";
-import Preloader from "./components/Preloader/Preloader";
+import { useState } from 'react';
+import './index.css';
+import Preloader from './components/Preloader/Preloader';
+import { BrowserRouter } from 'react-router-dom';
 // eslint-disable-next-line
-import { AnimatePresence, motion } from "framer-motion";
-import Header from "./components/Header/Header";
-import CustomCursor from "./components/CustomCursor/CustomCursor";
-import { CursorProvider } from "./context/CursorContext";
+import { AnimatePresence, motion } from 'framer-motion';
+import Header from './components/Header/Header';
+import CustomCursor from './components/CustomCursor/CustomCursor';
+import { CursorProvider } from './context/CursorContext';
+import Hero from './components/Hero/Hero';
+import AnimatedRoutes from './AnimatedRoutes';
 
-// 1. Importe o Hero
-import Hero from "./components/Hero/Hero";
+// --- 1. ADICIONE ISSO AQUI ---
+// Defina os dados dos seus slides.
+// (Use os caminhos para AS SUAS IMAGENS na pasta /public/images/)
+const slidesData = [
+  {
+    id: 1,
+    image: '/images/hero-1.jpg', // A imagem do garoto que você está usando
+    location: 'Patos, PB',
+    title: 'O SEGREDO DA EDUCAÇÃO'
+  },
+  {
+    id: 2,
+    image: '/images/hero-2.jpg', // Coloque sua segunda imagem aqui
+    location: 'Patos, PB',
+    title: 'TRANSFORMA VIDAS'
+  },
+  {
+    id: 3,
+    image: '/images/hero-3.jpg', // Coloque sua terceira imagem aqui
+    location: 'Patos, PB',
+    title: 'GARANTE FUTURO'
+  }
+];
+// ------------------------------
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
 
-  // 2. Substitua o conteúdo 'main' pelo nosso componente Hero
-  const mainContent = (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Hero />
-
-      {/* Podemos adicionar mais seções aqui depois */}
-      {/* <div style={{ height: '100vh', background: '#222'}}>
-        <h2 style={{padding: '5rem'}}>Outra Seção</h2>
-      </div> */}
-    </motion.main>
-  );
-
   return (
     <CursorProvider>
-      <CustomCursor />
+      <BrowserRouter>
+        <CustomCursor />
+        
+        <AnimatePresence>
+          {isLoading && (
+            // --- A CORREÇÃO ESTÁ AQUI ---
+            // Nós precisamos passar os 'slides' para o Preloader
+            <Preloader 
+              slides={slidesData} 
+              onLoadingComplete={() => setIsLoading(false)} 
+            />
+          )}
+        </AnimatePresence>
+        
+        <Header />
+        
+        {!isLoading && <AnimatedRoutes slides={slidesData} />}
 
-      <AnimatePresence>
-        {isLoading && (
-          <Preloader onLoadingComplete={() => setIsLoading(false)} />
-        )}
-      </AnimatePresence>
-
-      {!isLoading && (
-        <>
-          <Header />
-          {mainContent}
-        </>
-      )}
+      </BrowserRouter>
     </CursorProvider>
   );
 }

@@ -95,7 +95,7 @@
 .navMobile ul li a {
   color: #fff;
   text-decoration: none;
-  font-size: 2rem; /* Links grandes e fáceis de tocar */
+  font-size: 1.25rem; /* Links grandes e fáceis de tocar */
   font-weight: 500;
   transition: opacity 0.3s ease;
 }
@@ -141,13 +141,13 @@
   }
 
   .navDesktop ul li {
-    margin-left: 2.5rem; /* Espaço entre os links */
+    margin-left: 4rem; /* Espaço entre os links */
   }
 
   .navDesktop ul li a {
     color: #fff;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-weight: 500;
     position: relative; /* Para o efeito hover */
     padding-bottom: 4px;

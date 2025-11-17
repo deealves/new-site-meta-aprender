@@ -53,7 +53,7 @@ function Header() {
                 onMouseEnter={() => setCursorVariant("hover")}
                 onMouseLeave={() => setCursorVariant("default")}
               >
-                Sobre
+                Material
               </a>
             </li>
             <li>
@@ -62,7 +62,7 @@ function Header() {
                 onMouseEnter={() => setCursorVariant("hover")}
                 onMouseLeave={() => setCursorVariant("default")}
               >
-                Cursos
+                Avaliações
               </a>
             </li>
             <li>
@@ -71,7 +71,7 @@ function Header() {
                 onMouseEnter={() => setCursorVariant("hover")}
                 onMouseLeave={() => setCursorVariant("default")}
               >
-                Contato
+                Suporte
               </a>
             </li>
           </ul>
